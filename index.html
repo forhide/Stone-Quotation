@@ -212,8 +212,90 @@
   .charge-total .cht-row { display: flex; align-items: baseline; gap: 5px; }
   .charge-total .cht-value { font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 500; color: var(--blue); letter-spacing: -0.8px; line-height: 1; }
   .charge-total .cht-unit  { font-size: 12px; color: var(--text-muted); }
-</style>
 
+  /* ─────── 모바일 최적화 (768px 이하) ─────── */
+  @media (max-width: 768px) {
+    body { padding: 12px 8px 32px; font-size: 13px; }
+    h1 { font-size: 16px; }
+    .subtitle { font-size: 11px; margin-bottom: 12px; }
+    /* 모든 2열 그리드 → 1열로 */
+    .grid { grid-template-columns: 1fr !important; gap: 10px; }
+    .two-col-sb { grid-template-columns: 1fr !important; gap: 8px; }
+    .fc-grid { grid-template-columns: 1fr !important; gap: 8px; }
+    .compare-wrap { grid-template-columns: 1fr !important; gap: 10px; }
+    .col-unit-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .subfields.grid-2.visible { grid-template-columns: 1fr !important; }
+    /* 카드 패딩 축소 */
+    .card { padding: 12px 10px; border-radius: 8px; }
+    .card-title { font-size: 10px; margin-bottom: 8px; padding-bottom: 6px; }
+    /* 입력 폼 컴팩트 */
+    .field { margin-bottom: 8px; }
+    label { font-size: 10px; margin-bottom: 3px; }
+    input[type="number"], input[type="text"], select { padding: 7px 9px; font-size: 13px; min-height: 36px; }
+    /* radio-group 줄바꿈 허용 */
+    .radio-group { flex-wrap: wrap; gap: 6px; }
+    .radio-btn { padding: 6px 4px; font-size: 11px; min-width: calc(50% - 3px); }
+    /* subfields도 줄바꿈 */
+    .subfields.visible { flex-wrap: wrap; gap: 8px; }
+    .subfield { min-width: calc(50% - 4px); flex: 1 1 calc(50% - 4px); }
+    /* 결과 카드 폰트 */
+    .col-title { font-size: 11px; }
+    .col-total-value { font-size: 22px !important; }
+    .col-unit-box { padding: 8px 9px; }
+    .col-unit-label { font-size: 9px; }
+    .col-unit-value { font-size: 13px; }
+    /* 상단 헤더 (제목 + 인쇄 버튼) → 세로 정렬 */
+    body > div[style*="justify-content:space-between"]:first-of-type { flex-direction: column; align-items: stretch !important; gap: 10px; }
+    body > div[style*="justify-content:space-between"]:first-of-type button { width: 100%; justify-content: center; }
+    /* 항목 목록 표 — 가로 스크롤 허용 */
+    #items-card > div, #multi-result-card > div { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #items-table, #multi-result-card table { font-size: 11px; min-width: 600px; }
+    #items-table th, #items-table td, #multi-result-card th, #multi-result-card td { padding: 4px 6px; }
+    /* 항목 추가 영역 — 세로 정렬 */
+    .card .field > div[style*="display:flex"][style*="align-items:center"] { flex-direction: column !important; align-items: stretch !important; }
+    .card .field > div[style*="display:flex"][style*="align-items:center"] input,
+    .card .field > div[style*="display:flex"][style*="align-items:center"] button { width: 100% !important; }
+    /* 항목 추가 박스 (석재명 + 버튼) — 세로 정렬 */
+    .grid > div > div[style*="background:rgba(34,134,67"] { flex-direction: column !important; align-items: stretch !important; }
+    .grid > div > div[style*="background:rgba(34,134,67"] input,
+    .grid > div > div[style*="background:rgba(34,134,67"] button { width: 100% !important; }
+    /* ow-options 세로 */
+    .ow-options { flex-direction: column; gap: 6px; }
+    /* 인쇄 미리보기 모달 */
+    #print-modal { padding: 8px !important; }
+    #print-modal > div { border-radius: 6px; }
+    #print-content { padding: 16px 14px !important; }
+    .print-grid.cols-2, .print-grid.cols-3 { grid-template-columns: 1fr !important; }
+    /* 인쇄 모달 툴바도 줄바꿈 */
+    #print-modal > div > div:first-child { padding: 10px 12px !important; }
+    .print-table { font-size: 10px; }
+    .print-table th, .print-table td { padding: 3px 5px; }
+    /* 단가 단위 라벨 (= 헤베당 / = 미터당) — 모바일에서 줄바꿈 */
+    div[style*="display:flex"][style*="gap"] span[id$="_hint"] { display: block; }
+  }
+  /* 작은 폰 (400px 이하) */
+  @media (max-width: 400px) {
+    body { padding: 10px 6px 24px; }
+    .card { padding: 10px 8px; }
+    .col-total-value { font-size: 20px !important; }
+    .radio-btn { font-size: 10px; padding: 5px 3px; }
+    .col-unit-grid { grid-template-columns: 1fr; }
+  }
+
+  /* 한 줄 형식 단가 표시 (헤베당 XXX원 → YYY원) */
+  .unit-line-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .unit-line { display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; background: #f7f6f2; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; }
+  .unit-line .ul-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text-muted); min-width: 42px; }
+  .unit-line .ul-cost { font-family: 'DM Mono', monospace; font-weight: 600; color: #7a5a1a; font-size: 14px; }
+  .unit-line .ul-arrow { color: var(--text-muted); font-size: 12px; }
+  .unit-line .ul-charge { font-family: 'DM Mono', monospace; font-weight: 700; color: #1a4a7a; font-size: 14px; }
+  .unit-line .ul-unit { font-size: 10px; color: var(--text-muted); margin-left: auto; }
+  @media (max-width: 500px) {
+    .unit-line { flex-wrap: wrap; padding: 7px 9px; font-size: 12px; }
+    .unit-line .ul-label { min-width: 40px; }
+    .unit-line .ul-unit { width: 100%; text-align: right; margin-top: 2px; }
+  }
+</style>
   <!-- PWA -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1a1a1a">
@@ -237,7 +319,10 @@
     <h1 style="margin-bottom:4px;">🪨 석재 구매원가 계산기</h1>
     <p class="subtitle" style="margin-bottom:0;">수입 석재 총 원가 자동 산출</p>
   </div>
-  <button onclick="openPrintPreview()" style="padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;">🖨️ 인쇄 미리보기</button>
+  <div style="display:flex;gap:6px;">
+    <button onclick="copyEcountMemo()" style="padding:5px 10px;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:5px;font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:500;cursor:pointer;white-space:nowrap;" title="이카운트 메모용 형식으로 클립보드에 복사">📋 메모 복사</button>
+    <button onclick="openPrintPreview()" style="padding:5px 10px;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:5px;font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:500;cursor:pointer;white-space:nowrap;">🖨️ 인쇄</button>
+  </div>
 </div>
 
 <div class="grid">
@@ -266,10 +351,17 @@
         <input type="number" id="exchange" value="1350" min="1" oninput="calc()">
       </div>
       <div class="field">
-        <label>밀도</label>
-        <div class="fixed-badge">
-          <span class="fb-label">화강석 기준 고정</span>
-          <span class="fb-value">2,700 kg/m³</span>
+        <label>밀도 (kg/m³)</label>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select id="density_preset" onchange="onDensityChange(); calc();" style="flex:1;">
+            <option value="2700" selected>화강석 / 대리석 (2,700)</option>
+            <option value="2500">석회암 (2,500)</option>
+            <option value="2400">사암 / 세라믹 타일 / 엔지니어드 스톤 (2,400)</option>
+            <option value="2000">점토 타일 (2,000)</option>
+            <option value="1800">인조대리석 (수지 기반, 1,800)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+          <input type="number" id="density_custom" value="2700" min="100" max="10000" step="10" oninput="onDensityChange(); calc();" style="width:90px;display:none;" placeholder="kg/m³">
         </div>
       </div>
     </div>
@@ -430,6 +522,7 @@
             <th style="padding:6px 8px;text-align:right;">무게(kg)</th>
             <th style="padding:6px 8px;text-align:right;">단가(USD)</th>
             <th style="padding:6px 8px;text-align:right;">석재비(USD)</th>
+            <th style="padding:6px 8px;text-align:center;width:52px;" title="메모 복사 대상 선택"><div style="font-size:10px;color:var(--text-muted);margin-bottom:3px;line-height:1;">메모 복사</div><input type="checkbox" id="items-check-all" onchange="toggleAllItemsMemo(this.checked)" title="전체 선택"></th>
             <th style="padding:6px 8px;text-align:center;width:40px;"></th>
           </tr>
         </thead>
@@ -442,6 +535,7 @@
             <td style="padding:8px;text-align:right;" id="items-total-wt">0</td>
             <td></td>
             <td style="padding:8px;text-align:right;" id="items-total-cost">$0</td>
+            <td></td>
             <td></td>
           </tr>
         </tfoot>
@@ -460,11 +554,9 @@
         <input type="number" id="bl_cost" value="1250000" min="0" oninput="calc()">
       </div>
       <div class="field">
-        <label>통관수수료</label>
-        <div class="fixed-badge">
-          <span class="fb-label">컨테이너당 고정</span>
-          <span><span class="fb-value">33,000 원</span><span class="fb-sub">× <span id="customs_container_count">1</span>개</span></span>
-        </div>
+        <label>컨테이너당 통관수수료 (KRW)</label>
+        <input type="number" id="customs_per" value="33000" min="0" step="1000" oninput="calc()">
+        <div class="convert-hint">× <span id="customs_container_count">1</span>개 컨테이너</div>
       </div>
       <div class="field">
         <label>관세율 (%)</label>
@@ -604,22 +696,28 @@
           <div class="ct-row"><span class="ct-value" id="r_total_big">—</span> <span class="ct-unit">원</span></div>
         </div>
 
-        <!-- 단가 박스 -->
-        <div class="col-unit-grid" id="custom-unit-grid">
-          <div class="col-unit-box cub-green">
-            <div class="cub-label">헤베당 원가</div>
-            <div class="cub-value" id="r_per_hebe_cost">—</div>
-            <div class="cub-unit">원 / 헤베</div>
+        <!-- 단가 통합 박스 (원가 → 청구 한 줄) -->
+        <div class="unit-line-list" id="custom-unit-list">
+          <div class="unit-line">
+            <span class="ul-label">헤베당</span>
+            <span class="ul-cost"><span id="r_per_hebe_cost">—</span></span>
+            <span class="ul-arrow">→</span>
+            <span class="ul-charge"><span id="r_per_hebe_charge">—</span></span>
+            <span class="ul-unit">원 / ㎡</span>
           </div>
-          <div class="col-unit-box cub-cost" id="custom-per-m-box" style="display:none;">
-            <div class="cub-label">미터당 원가</div>
-            <div class="cub-value" id="r_per_m_cost">—</div>
-            <div class="cub-unit">원 / m</div>
+          <div class="unit-line" id="custom-per-m-box" style="display:none;">
+            <span class="ul-label">미터당</span>
+            <span class="ul-cost"><span id="r_per_m_cost">—</span></span>
+            <span class="ul-arrow">→</span>
+            <span class="ul-charge"><span id="r_per_m_charge">—</span></span>
+            <span class="ul-unit">원 / m</span>
           </div>
-          <div class="col-unit-box cub-purple" id="custom-per-each-box" style="display:none;">
-            <div class="cub-label">개당 원가</div>
-            <div class="cub-value" id="r_per_each_cost">—</div>
-            <div class="cub-unit">원 / 개</div>
+          <div class="unit-line" id="custom-per-each-box" style="display:none;">
+            <span class="ul-label">개당</span>
+            <span class="ul-cost"><span id="r_per_each_cost">—</span></span>
+            <span class="ul-arrow">→</span>
+            <span class="ul-charge"><span id="r_per_each_charge">—</span></span>
+            <span class="ul-unit">원 / 개</span>
           </div>
         </div>
 
@@ -638,22 +736,10 @@
           <div class="cht-label">고객 청구금액</div>
           <div class="cht-row"><span class="cht-value" id="r_charge">—</span> <span class="cht-unit">원</span></div>
         </div>
-        <div class="col-unit-grid">
-          <div class="col-unit-box cub-bluelt">
-            <div class="cub-label">헤베당 청구</div>
-            <div class="cub-value" id="r_per_hebe_charge">—</div>
-            <div class="cub-unit">원 / 헤베</div>
-          </div>
-          <div class="col-unit-box cub-blue" id="custom-charge-m-box" style="display:none;">
-            <div class="cub-label">미터당 청구</div>
-            <div class="cub-value" id="r_per_m_charge">—</div>
-            <div class="cub-unit">원 / m</div>
-          </div>
-          <div class="col-unit-box cub-blue" id="custom-charge-each-box" style="display:none;">
-            <div class="cub-label">개당 청구</div>
-            <div class="cub-value" id="r_per_each_charge">—</div>
-            <div class="cub-unit">원 / 개</div>
-          </div>
+        <!-- 미터당/개당 청구는 위 통합 박스에서 이미 표시. 아래 grid는 빈 자리로 두지 않고 삭제 -->
+        <div class="col-unit-grid" style="display:none;">
+          <div id="custom-charge-m-box" style="display:none;"></div>
+          <div id="custom-charge-each-box" style="display:none;"></div>
         </div>
       </div>
     </div>
@@ -748,9 +834,19 @@
     document.getElementById('port_custom_wrap').style.display = port === '기타' ? '' : 'none';
     updateTransportBadge();
   }
-  const CUSTOMS_PER_CONTAINER = 33000;
+  function getCustomsPer() {
+    return parseFloat(document.getElementById('customs_per')?.value) || 0;
+  }
   // TARIFF_RATE는 이제 입력값에서 읽음
-  const DENSITY = 2700;
+  function getDensity() {
+    const preset = document.getElementById('density_preset')?.value;
+    if (preset === 'custom') return parseFloat(document.getElementById('density_custom').value) || 2700;
+    return parseFloat(preset) || 2700;
+  }
+  function onDensityChange() {
+    const preset = document.getElementById('density_preset').value;
+    document.getElementById('density_custom').style.display = preset === 'custom' ? '' : 'none';
+  }
   const NORMAL_LIMIT = 27;
   const OVERWEIGHT_LIMIT = 28;
 
@@ -829,9 +925,9 @@
     const mode = unitType;
     const name = (document.getElementById('new_item_name').value || '').trim();
     const unitUsd = parseFloat(document.getElementById('price').value) || 0;
-    const priceUnit = document.getElementById('price-unit')?.value || 'sqm';
+    const priceUnit = 'sqm'; // 다중 항목 기본은 헤베당 — 표에서 항목별로 변경 가능
 
-    let item = {id: nextItemId++, name, mode, unitUsd, priceUnit};
+    let item = {id: nextItemId++, name, mode, unitUsd, priceUnit, memoChecked: true};
 
     if (mode === 'hebe') {
       item.sqm = v('qty_sqm');
@@ -839,14 +935,14 @@
       item.w = v('width_mm_hebe');
       item.pieces = null;
       item.specText = `헤베 ${item.sqm}㎡ × ${item.thick}T`;
-      item.weight = item.sqm * (item.thick/1000) * 2700;
+      item.weight = item.sqm * (item.thick/1000) * getDensity();
     } else if (mode === 'dims') {
       item.w = v('width_mm');
       item.l = v('length_mm');
       item.thick = v('thickness');
       item.pieces = v('pieces');
       item.sqm = (item.w/1000) * (item.l/1000) * item.pieces;
-      item.weight = item.sqm * (item.thick/1000) * 2700;
+      item.weight = item.sqm * (item.thick/1000) * getDensity();
       item.specText = `${item.w}×${item.l}×${item.thick}T`;
     } else if (mode === 'each') {
       item.w = v('each_width_mm');
@@ -854,7 +950,7 @@
       item.thick = v('thickness');
       item.pieces = v('each_pieces');
       item.sqm = (item.w/1000) * (item.l/1000) * item.pieces;
-      item.weight = item.sqm * (item.thick/1000) * 2700;
+      item.weight = item.sqm * (item.thick/1000) * getDensity();
       item.specText = `${item.w}×${item.l}×${item.thick}T (개당)`;
     } else if (mode === 'bound') {
       const shape = document.getElementById('bound_shape').value;
@@ -877,7 +973,7 @@
         item.specText = `${item.w}×${item.h1}${item.h1!==item.h2?'/'+item.h2:''}${item.h1!==item.h2?' 경사':' 직선'}`;
       }
       item.sqm = (item.w/1000) * (item.l/1000) * item.pieces;
-      item.weight = item.sqm * (item.thick/1000) * 2700;
+      item.weight = item.sqm * (item.thick/1000) * getDensity();
     }
 
     return item;
@@ -894,13 +990,30 @@
   function addCurrentToItems() {
     const item = captureCurrentItem();
     if (!item.sqm || item.sqm <= 0) {
-      alert('수량이나 규격이 비어있어요. 입력 후 다시 시도해주세요.');
+      showToast('수량이나 규격이 비어있어요', 'error');
       return;
     }
     items.push(item);
     renderItems();
     // 항목명 입력 박스 비우기
     document.getElementById('new_item_name').value = '';
+  }
+
+  function toggleItemMemo(id, checked) {
+    const it = items.find(x => x.id === id);
+    if (it) it.memoChecked = checked;
+    // '전체 선택' 체크박스 상태 갱신
+    const all = items.every(x => x.memoChecked !== false);
+    const someOn = items.some(x => x.memoChecked !== false);
+    const allBox = document.getElementById('items-check-all');
+    if (allBox) {
+      allBox.checked = all && items.length > 0;
+      allBox.indeterminate = someOn && !all;
+    }
+  }
+  function toggleAllItemsMemo(checked) {
+    items.forEach(it => it.memoChecked = checked);
+    renderItems();
   }
 
   function removeItem(id) {
@@ -911,6 +1024,8 @@
   function updateItemField(id, field, value) {
     const it = items.find(x => x.id === id);
     if (!it) return;
+    if (field === 'name') { it.name = String(value || '').trim(); renderItems(); return; }
+    if (field === 'priceUnit') { it.priceUnit = String(value); renderItems(); return; }
     const num = parseFloat(value) || 0;
     if (field === 'unitUsd') it.unitUsd = num;
     renderItems();
@@ -949,16 +1064,23 @@
       const unitLabel = it.priceUnit === 'each' ? '/개' : it.priceUnit === 'meter' ? '/m' : '/㎡';
       return `<tr style="border-bottom:1px solid var(--border);">
         <td style="padding:6px 8px;text-align:center;color:var(--text-muted);">${i+1}</td>
-        <td style="padding:6px 8px;">${it.name ? esc(it.name) : '<span style="color:var(--text-muted);">(이름없음)</span>'}</td>
+        <td style="padding:6px 8px;"><input type="text" value="${esc(it.name || '')}" placeholder="(이름없음)" onchange="updateItemField(${it.id}, 'name', this.value)" style="width:100px;font-family:'Noto Sans KR',sans-serif;font-size:11px;padding:3px 5px;border:1px solid var(--border);border-radius:3px;background:transparent;"></td>
         <td style="padding:6px 8px;font-family:'DM Mono',monospace;font-size:11px;">${esc(it.specText)}</td>
         <td style="padding:6px 8px;text-align:right;font-family:'DM Mono',monospace;">${it.pieces ? it.pieces.toLocaleString('ko-KR') : '—'}</td>
         <td style="padding:6px 8px;text-align:right;font-family:'DM Mono',monospace;">${it.sqm.toFixed(3)}</td>
         <td style="padding:6px 8px;text-align:right;font-family:'DM Mono',monospace;">${Math.round(it.weight).toLocaleString('ko-KR')}</td>
-        <td style="padding:6px 8px;text-align:right;">
-          <input type="number" value="${it.unitUsd}" step="0.01" min="0" onchange="updateItemField(${it.id}, 'unitUsd', this.value)" style="width:70px;font-family:'DM Mono',monospace;font-size:11px;text-align:right;padding:2px 4px;">
-          <span style="font-size:10px;color:var(--text-muted);">${unitLabel}</span>
+        <td style="padding:6px 8px;text-align:right;white-space:nowrap;">
+          <input type="number" value="${it.unitUsd}" step="0.01" min="0" onchange="updateItemField(${it.id}, 'unitUsd', this.value)" style="width:64px;font-family:'DM Mono',monospace;font-size:11px;text-align:right;padding:2px 4px;">
+          <select onchange="updateItemField(${it.id}, 'priceUnit', this.value)" style="font-size:10px;padding:2px 3px;border:1px solid var(--border);border-radius:3px;background:transparent;font-family:'Noto Sans KR',sans-serif;color:var(--text-muted);">
+            <option value="sqm" ${it.priceUnit === 'sqm' ? 'selected' : ''}>/㎡</option>
+            <option value="meter" ${it.priceUnit === 'meter' ? 'selected' : ''}>/m</option>
+            <option value="each" ${it.priceUnit === 'each' ? 'selected' : ''}>/개</option>
+          </select>
         </td>
         <td style="padding:6px 8px;text-align:right;font-family:'DM Mono',monospace;">$${cost.toLocaleString('ko-KR',{maximumFractionDigits:2})}</td>
+        <td style="padding:6px 8px;text-align:center;">
+          <input type="checkbox" class="item-memo-check" data-id="${it.id}" ${it.memoChecked !== false ? 'checked' : ''} onchange="toggleItemMemo(${it.id}, this.checked)" title="메모 복사에 포함">
+        </td>
         <td style="padding:6px 8px;text-align:center;">
           <button onclick="removeItem(${it.id})" style="background:none;border:none;color:#c53030;cursor:pointer;font-size:16px;padding:0;line-height:1;" title="삭제">×</button>
         </td>
@@ -969,6 +1091,41 @@
     document.getElementById('items-total-wt').textContent = Math.round(totalWt).toLocaleString('ko-KR');
     document.getElementById('items-total-cost').textContent = '$' + totalCost.toLocaleString('ko-KR',{maximumFractionDigits:2});
     renderMultiResult();
+  }
+
+  // ── 항목별 총원가·헤베당 계산 (공통 로직) ──
+  // renderMultiResult / copyEcountMemo 에서 재사용
+  function buildCostContext() {
+    const v = (id) => parseFloat(document.getElementById(id)?.value) || 0;
+    const fx = v('exchange');
+    const blCost = v('bl_cost');
+    const tariffRate = v('tariff_rate') / 100;
+    const transportPer = (typeof getTransportCost !== 'undefined') ? getTransportCost() : 400000;
+    const customsPer = (typeof getCustomsPer !== 'undefined') ? getCustomsPer() : 33000;
+    const OVERWEIGHT_LIMIT = 28000;
+    const totalWtKg = items.reduce((a, it) => a + it.weight, 0);
+    const totalCostUsd = items.reduce((a, it) => a + itemCostUSD(it), 0);
+    const totalStoneKrw = totalCostUsd * fx;
+    const nMix = Math.max(1, Math.ceil(totalWtKg / OVERWEIGHT_LIMIT));
+    const totalCommonKrw = (blCost + customsPer + transportPer) * nMix + totalStoneKrw * tariffRate;
+    const basis = document.getElementById('alloc_basis')?.value || 'weight';
+    const getAlloc = (it) => basis === 'sqm' ? it.sqm : basis === 'cost' ? itemCostUSD(it) : basis === 'equal' ? 1 : it.weight;
+    const totalBasis = items.reduce((a, it) => a + getAlloc(it), 0);
+    const currentLoadMode = (typeof loadMode !== 'undefined') ? loadMode : 'mix';
+    return { fx, blCost, tariffRate, transportPer, customsPer, OVERWEIGHT_LIMIT,
+             totalWtKg, totalCommonKrw, getAlloc, totalBasis, loadMode: currentLoadMode };
+  }
+
+  // 특정 항목의 공통비 분담 계산
+  function itemCommonShare(it, ctx) {
+    const stoneKrw = itemCostUSD(it) * ctx.fx;
+    if (ctx.loadMode === 'mix') {
+      const ratio = ctx.totalBasis > 0 ? ctx.getAlloc(it) / ctx.totalBasis : 1/items.length;
+      return ctx.totalCommonKrw * ratio;
+    } else {
+      const itN = Math.max(1, Math.ceil(it.weight / ctx.OVERWEIGHT_LIMIT));
+      return (ctx.blCost + ctx.customsPer + ctx.transportPer) * itN + stoneKrw * ctx.tariffRate;
+    }
   }
 
   // ── 다중 항목 최종 판매가 렌더 ──
@@ -988,62 +1145,28 @@
     const notice = document.getElementById('single-mode-notice');
     if (notice) notice.style.display = '';
 
-    // 공통 변수 읽기
+    // 공통 변수 (헬퍼)
+    const ctx = buildCostContext();
+    const { fx: fxKrw, OVERWEIGHT_LIMIT, totalWtKg } = ctx;
+    const NORMAL_LIMIT = 27000;
     const v = (id) => parseFloat(document.getElementById(id)?.value) || 0;
-    const blCost = v('bl_cost');
-    const tariffRate = v('tariff_rate') / 100;
-    const transportPer = getTransportCost();
-    const CUSTOMS_PER = 33000;
-    const fxKrw = v('exchange') || 1380;
-    const NORMAL_LIMIT = 27000; // kg
-    const OVERWEIGHT_LIMIT = 28000;
 
-    // 항목별 무게/헤베/석재비
-    let totalWtKg = 0, totalSqm = 0, totalCostUsd = 0;
-    items.forEach(it => {
-      totalWtKg += it.weight;
-      totalSqm += it.sqm;
-      totalCostUsd += itemCostUSD(it);
-    });
+    // 헤베 합계 (표시용)
+    const totalSqm = items.reduce((a, it) => a + it.sqm, 0);
 
-    // 컨테이너 수 산정
+    // 컨테이너 수 & 모드 설명
     let nContainers, modeDesc;
     if (loadMode === 'mix') {
-      // 혼합: 총 무게 기준
       const tons = totalWtKg / 1000;
       const owMode = overweightMode || 'split';
-      // OVERWEIGHT_LIMIT 기준
       const nPack = Math.max(1, Math.ceil(totalWtKg / OVERWEIGHT_LIMIT));
-      const nSplit = Math.max(1, Math.ceil(totalWtKg / (NORMAL_LIMIT)));
+      const nSplit = Math.max(1, Math.ceil(totalWtKg / NORMAL_LIMIT));
       nContainers = (owMode === 'pack') ? nPack : nSplit;
       modeDesc = `혼합 적재: 총 ${tons.toFixed(2)}톤 → ${nContainers}개 컨테이너`;
     } else {
-      // 분리: 각 항목별로 컨테이너 산정 후 합산
-      nContainers = 0;
-      items.forEach(it => {
-        const itTons = it.weight / 1000;
-        nContainers += Math.max(1, Math.ceil(it.weight / OVERWEIGHT_LIMIT));
-      });
+      nContainers = items.reduce((sum, it) => sum + Math.max(1, Math.ceil(it.weight / OVERWEIGHT_LIMIT)), 0);
       modeDesc = `분리 적재: 항목별 별도 컨테이너 → 합계 ${nContainers}개`;
     }
-
-    // 공통비 합계 (컨테이너 수 기반)
-    const totalBL = blCost * nContainers;
-    const totalCustoms = CUSTOMS_PER * nContainers;
-    const totalTransport = transportPer * nContainers;
-    const totalStoneKrw = totalCostUsd * fxKrw;
-    const totalTariff = totalStoneKrw * tariffRate;
-    const totalCommonKrw = totalBL + totalCustoms + totalTransport + totalTariff;
-
-    // 공통비 분배
-    const basis = document.getElementById('alloc_basis').value;
-    function getAllocWeight(it) {
-      if (basis === 'sqm') return it.sqm;
-      if (basis === 'cost') return itemCostUSD(it);
-      if (basis === 'equal') return 1;
-      return it.weight; // weight 기본
-    }
-    const totalBasis = items.reduce((a, it) => a + getAllocWeight(it), 0);
 
     // 일괄 이익률 (단일 입력에서 가져옴)
     const marginPctGlobal = v('margin_pct');
@@ -1053,16 +1176,7 @@
     const rowsHtml = items.map((it, i) => {
       const stoneUsd = itemCostUSD(it);
       const stoneKrw = stoneUsd * fxKrw;
-      let commonShare;
-      if (loadMode === 'mix') {
-        const ratio = totalBasis > 0 ? getAllocWeight(it) / totalBasis : 1/items.length;
-        commonShare = totalCommonKrw * ratio;
-      } else {
-        // 분리: 해당 항목만의 컨테이너 수 × 공통비/컨테이너
-        const itN = Math.max(1, Math.ceil(it.weight / OVERWEIGHT_LIMIT));
-        const itTariff = stoneKrw * tariffRate;
-        commonShare = (blCost + CUSTOMS_PER + transportPer) * itN + itTariff;
-      }
+      const commonShare = itemCommonShare(it, ctx);
       const itemTotalCost = stoneKrw + commonShare;
       const revenue = _mGlobal < 1 ? itemTotalCost / (1 - _mGlobal) : 0;
       const unitRevenue = it.pieces ? revenue / it.pieces : (it.sqm > 0 ? revenue / it.sqm : 0);
@@ -1551,7 +1665,7 @@
     const tariff_rate    = v('tariff_rate') / 100;
     document.getElementById('r_tariff_rate').textContent = v('tariff_rate');
     const tariff_krw     = stone_cost_krw * tariff_rate;
-    const total_tons     = +((quantity_sqm * thickness_m * DENSITY) / 1000).toFixed(4);
+    const total_tons     = +((quantity_sqm * thickness_m * getDensity()) / 1000).toFixed(4);
 
     // 28톤 기준: 컨테이너 수 결정 (28 초과 시 추가)
     const nPack  = Math.ceil(total_tons / OVERWEIGHT_LIMIT) || 1; // 28톤 기준 최소 컨테이너 수
@@ -1583,7 +1697,7 @@
     document.getElementById('overweight_box').classList.toggle('visible', hasOverweight);
     document.getElementById('customs_container_count').textContent = num_containers;
 
-    const customs_krw   = num_containers * CUSTOMS_PER_CONTAINER;
+    const customs_krw   = num_containers * getCustomsPer();
     const bl_total_krw  = num_containers * bl_krw;
     const transport_krw = num_containers * transport_per_container;
     const extra_krw     = tariff_krw + bl_total_krw + transport_krw + customs_krw;
@@ -1640,7 +1754,7 @@
     const transport_per_container = getTransportCost();
     const tariff_rate = v('tariff_rate') / 100;
     // num_containers는 현재 수량 기준으로 재계산
-    const total_tons = +((lastQtySqm * thickness_m * DENSITY) / 1000).toFixed(4);
+    const total_tons = +((lastQtySqm * thickness_m * getDensity()) / 1000).toFixed(4);
     const fullC = Math.floor(total_tons / NORMAL_LIMIT);
     const rem   = +(total_tons - fullC * NORMAL_LIMIT).toFixed(4);
     let num_containers = (rem === 0) ? (fullC || 1) : fullC + 1;
@@ -1650,7 +1764,7 @@
   function calcFullContainer(thickness_m, price_usd, exchange, bl_krw, margin_pct, transport_per_container, tariff_rate=0.08, num_containers=1, custom_per_hebe=0) {
     // ── 오른쪽 패널: "컨테이너를 꽉 채울 경우" ──
     // 동일한 컨테이너 수 기준, 27톤씩 채웠을 때 최대 헤베
-    const fc_sqm_per = (NORMAL_LIMIT * 1000) / (thickness_m * DENSITY); // 컨테이너당 최대 헤베
+    const fc_sqm_per = (NORMAL_LIMIT * 1000) / (thickness_m * getDensity()); // 컨테이너당 최대 헤베
     const fc_sqm     = fc_sqm_per * num_containers;                      // 풀적재 총 헤베
     const qty_sqm    = lastQtySqm;                                        // 원하는 수량
 
@@ -1663,7 +1777,7 @@
     const fc_stone_usd  = price_per_sqm * fc_sqm;
     const fc_stone_krw  = fc_stone_usd * exchange;
     const fc_tariff     = fc_stone_krw * tariff_rate;
-    const fc_customs    = CUSTOMS_PER_CONTAINER * num_containers;
+    const fc_customs    = getCustomsPer() * num_containers;
     const fc_bl         = bl_krw * num_containers;
     const fc_transport  = transport_per_container * num_containers;
     const fc_total      = fc_stone_krw + fc_tariff + fc_customs + fc_bl + fc_transport;
@@ -1799,6 +1913,183 @@
 </style>
 
 <script>
+function showToast(message, type) {
+  // 기존 토스트 제거
+  const existing = document.getElementById('_toast');
+  if (existing) existing.remove();
+  const bg = type === 'error' ? '#c53030' : '#287a45';
+  const icon = type === 'error' ? '✕' : '✓';
+  const el = document.createElement('div');
+  el.id = '_toast';
+  el.style.cssText = `
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    background: ${bg}; color: #fff; padding: 16px 28px; border-radius: 10px;
+    font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 600;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25); z-index: 10000;
+    display: flex; align-items: center; gap: 10px; pointer-events: none;
+    animation: toastPop 0.2s ease-out;
+  `;
+  el.innerHTML = `<span style="font-size:18px;">${icon}</span><span>${message}</span>`;
+  document.body.appendChild(el);
+  // 애니메이션 keyframes 삽입 (한 번만)
+  if (!document.getElementById('_toast_kf')) {
+    const style = document.createElement('style');
+    style.id = '_toast_kf';
+    style.textContent = '@keyframes toastPop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }';
+    document.head.appendChild(style);
+  }
+  setTimeout(() => {
+    el.style.transition = 'opacity 0.3s';
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 300);
+  }, 1500);
+}
+
+function copyEcountMemo() {
+  const v = (id) => parseFloat(document.getElementById(id)?.value) || 0;
+  const txt = (id) => (document.getElementById(id)?.textContent || '').trim();
+
+  const fx = v('exchange');
+  const portName = document.getElementById('port').value;
+  const portDisplay = portName === '기타'
+    ? '기타 (' + (v('port_custom_cost')).toLocaleString('ko-KR') + '원)'
+    : portName;
+
+  const lines = [];
+  lines.push(`환율 ${fx.toLocaleString('ko-KR')}원 · 도착지 ${portDisplay}`);
+  lines.push('────────');
+
+  // 다중 항목이 있으면 체크된 것들, 없으면 화면 단일 값
+  const hasItems = typeof items !== 'undefined' && items.length > 0;
+  const checkedItems = hasItems ? items.filter(it => it.memoChecked !== false) : [];
+
+  if (checkedItems.length > 0) {
+    // 두 시나리오 계산:
+    // (1) 수량 기준: 현재 입력한 수량 그대로 → 헤베당 수입원가
+    // (2) 풀적재 기준: 컨테이너 개수 유지, 27톤 한도까지 비율 그대로 스케일업
+    const ctx = buildCostContext();
+    const NORMAL_LIMIT = 27000;
+
+    // 컨테이너 수: 총 무게 / 27톤 올림 (풀적재 스케일 기준)
+    const nCurrent = Math.max(1, Math.ceil(ctx.totalWtKg / NORMAL_LIMIT));
+    // 풀적재 스케일 팩터 = (컨테이너 개수 × 27톤) / 총 무게
+    const scaleFactor = ctx.totalWtKg > 0 ? (nCurrent * NORMAL_LIMIT) / ctx.totalWtKg : 1;
+    // 풀적재 시 총 석재비 (원가는 비율대로 스케일업)
+    const fullTotalStoneUsd = ctx.totalCommonKrw > 0
+      ? items.reduce((a, it) => a + itemCostUSD(it), 0) * scaleFactor
+      : 0;
+    const fullTotalStoneKrw = fullTotalStoneUsd * ctx.fx;
+    // 풀적재 공통비 = BL+통관+운송 (동일) + 관세 (석재비 늘어남에 비례)
+    const fullCommonKrw = (ctx.blCost + ctx.customsPer + ctx.transportPer) * nCurrent + fullTotalStoneKrw * ctx.tariffRate;
+    // 풀적재 전체 헤베
+    const fullTotalSqm = items.reduce((a, it) => a + it.sqm, 0) * scaleFactor;
+    // 풀적재 전체 총원가
+    const fullTotalCostKrw = fullTotalStoneKrw + fullCommonKrw;
+
+    checkedItems.forEach((it, i) => {
+      // (a) 판매원가: 순수 석재비 / 헤베
+      const stoneUsd = itemCostUSD(it);
+      const sellUsd = it.sqm > 0 ? stoneUsd / it.sqm : 0;
+      // (b) 수량 기준 수입원가
+      const commonShare = itemCommonShare(it, ctx);
+      const totalCostKrw = stoneUsd * ctx.fx + commonShare;
+      const importKrw = it.sqm > 0 ? totalCostKrw / it.sqm : 0;
+      // (c) 풀적재 기준 수입원가 — 비율 유지, 헤베도 스케일 배수만큼 늘고 총원가도 늘어남
+      //     → 헤베당 수입원가 = (해당 항목의 확장 총원가) / (확장 헤베)
+      //     비율 유지: 각 항목이 총 부담에서 차지하는 비율은 무게 비율(스케일 무관)
+      let fullImportKrw = importKrw; // 기본값
+      if (scaleFactor > 1 && it.sqm > 0) {
+        const itStoneUsd = stoneUsd * scaleFactor;
+        const itStoneKrw = itStoneUsd * ctx.fx;
+        const itSqm = it.sqm * scaleFactor;
+        // 이 항목의 공통비 분담 (풀적재 상태에서 비율은 동일)
+        const itFullCommon = fullCommonKrw * (it.weight / ctx.totalWtKg);
+        const itFullCost = itStoneKrw + itFullCommon;
+        fullImportKrw = itSqm > 0 ? itFullCost / itSqm : importKrw;
+      }
+      const name = it.name || '(이름없음)';
+      const tp = it.thick ? ' ' + Math.round(it.thick) + 'T' : '';
+      let importPart;
+      if (scaleFactor > 1.05 && Math.abs(fullImportKrw - importKrw) > 100) {
+        importPart = `헤베당 수입원가 ${Math.round(importKrw).toLocaleString('ko-KR')}원 (수량 기준) / ${Math.round(fullImportKrw).toLocaleString('ko-KR')}원 (풀적재)`;
+      } else {
+        importPart = `헤베당 수입원가 ${Math.round(importKrw).toLocaleString('ko-KR')}원`;
+      }
+      lines.push(`${i+1}. ${name}${tp} | 헤베당 판매원가 $${sellUsd.toFixed(2)} | ${importPart}`);
+    });
+  } else if (hasItems && checkedItems.length === 0) {
+    // 항목은 있는데 체크된 게 없음
+    showToast('메모 복사할 항목을 체크해주세요', 'error');
+    return;
+  } else {
+    // 항목 목록 비어있음 → 상단 단일 화면 값
+    // 단일 항목: 판매원가 (입력 단가) + 수입원가 (화면 결과 값)
+    const priceUsd = v('price');
+    const priceUnit = document.getElementById('price-unit')?.value || 'sqm';
+    // 판매원가 (헤베당 USD) - 단가 단위에 따라 환산
+    let sellUsd = 0;
+    if (priceUnit === 'sqm') {
+      sellUsd = priceUsd;
+    } else if (priceUnit === 'each') {
+      const uType = typeof unitType !== 'undefined' ? unitType : 'hebe';
+      let widthMm = 0, lengthMm = 0;
+      if (uType === 'each') { widthMm = v('each_width_mm'); lengthMm = v('each_length_mm'); }
+      else if (uType === 'dims') { widthMm = v('width_mm'); lengthMm = v('length_mm'); }
+      else if (uType === 'bound') {
+        widthMm = v('bound_width_mm');
+        const shape = document.getElementById('bound_shape')?.value;
+        if (shape === 'curve') {
+          const rKey = document.getElementById('bound_r').value;
+          const info = (typeof CURVE_TABLE !== 'undefined') ? CURVE_TABLE[rKey] : { outer: 785 };
+          lengthMm = info.outer;
+        } else lengthMm = v('bound_length_mm');
+      }
+      const sqmEach = (widthMm/1000) * (lengthMm/1000);
+      sellUsd = sqmEach > 0 ? priceUsd / sqmEach : 0;
+    } else if (priceUnit === 'meter') {
+      const wm = (typeof getWidthM !== 'undefined') ? getWidthM() : 0;
+      sellUsd = wm > 0 ? priceUsd / wm : 0;
+    }
+    // 수입원가 (헤베당) - 화면 결과 카드의 r_per_hebe_cost 사용
+    const importKrwStr = txt('r_per_hebe_cost');
+    const importKrw = parseFloat(importKrwStr.replace(/,/g, '')) || 0;
+    const importUsd = fx > 0 ? importKrw / fx : 0;
+
+    const name = (document.getElementById('new_item_name')?.value || '').trim() || '(이름없음)';
+    const thick = v('thickness');
+    const tp = thick ? ' ' + Math.round(thick) + 'T' : '';
+    // 풀적재 카드의 헤베당 원가 (있으면)
+    const fcHebeStr = txt('fc_per_hebe_cost');
+    const fcHebeNum = parseFloat(fcHebeStr.replace(/,/g, '')) || 0;
+    let importPart;
+    if (fcHebeNum > 0 && fcHebeStr !== '—' && fcHebeStr !== importKrwStr) {
+      importPart = `헤베당 수입원가 ${importKrwStr}원 (수량 기준) / ${fcHebeStr}원 (풀적재)`;
+    } else {
+      importPart = `헤베당 수입원가 ${importKrwStr}원`;
+    }
+    lines.push(`1. ${name}${tp} | 헤베당 판매원가 $${sellUsd.toFixed(2)} | ${importPart}`);
+  }
+
+  const memo = lines.join('\n');
+
+  navigator.clipboard.writeText(memo).then(() => {
+    showToast('메모가 복사되었습니다');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = memo;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('메모가 복사되었습니다');
+    } catch (e) {
+      showToast('복사 실패', 'error');
+      // 폴백 실패 시 자동 무시
+    }
+    document.body.removeChild(ta);
+  });
+}
+
 function openPrintPreview() {
   document.getElementById('print-modal').style.display = 'block';
   document.body.style.overflow = 'hidden';
