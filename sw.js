@@ -1,10 +1,11 @@
 // 캐시 버전 — 업데이트 시 숫자 올리면 강제 갱신됨
-const CACHE_NAME = 'stone-calc-v70';
+const CACHE_NAME = 'stone-calc-v71';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-180.png',
+  './icon-192.png',
   './icon-512.png'
 ];
 
