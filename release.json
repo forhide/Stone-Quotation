@@ -1,0 +1,36 @@
+{
+  "version": "v0.73.0",
+  "delivery": "GitHub Releases assets",
+  "files": [
+    {
+      "file": "Meowgnificent-v0.73.0-windows.zip",
+      "bytes": 251386347,
+      "sha256": "b72071c9ae085cb31819c147f23850dc097fdc9b94fadf30134951a377bd2183",
+      "url": "https://github.com/forhide/Stone-Quotation/releases/download/meowgnificent-v0.73.0/Meowgnificent-v0.73.0-windows.zip"
+    },
+    {
+      "file": "Meowgnificent-v0.73.0-linux.zip",
+      "bytes": 242414818,
+      "sha256": "03df52a3687b6b2d7eef2fceec67aecdeb4089f88b3712523221354a54414102",
+      "url": "https://github.com/forhide/Stone-Quotation/releases/download/meowgnificent-v0.73.0/Meowgnificent-v0.73.0-linux.zip"
+    },
+    {
+      "file": "Meowgnificent-v0.73.0-web.zip",
+      "bytes": 222509189,
+      "sha256": "44a1aa56287b7e109083163cea1abc83fd07d80070476a431be00b65e3fd6674",
+      "url": "https://github.com/forhide/Stone-Quotation/releases/download/meowgnificent-v0.73.0/Meowgnificent-v0.73.0-web.zip"
+    },
+    {
+      "file": "Meowgnificent-v0.73.0-macos.zip",
+      "bytes": 247582122,
+      "sha256": "eb4944b0e8e334c8b3d83c859f58744098b6725ec6eed34c7398c23a69968791",
+      "url": "https://github.com/forhide/Stone-Quotation/releases/download/meowgnificent-v0.73.0/Meowgnificent-v0.73.0-macos.zip"
+    },
+    {
+      "file": "Meowgnificent-v0.73.0-SHA256SUMS.txt",
+      "bytes": 392,
+      "sha256": "840a82996d52999c71e7bf6d89a9308ac988511a4b666d784e2ccea154a7379a",
+      "url": "https://github.com/forhide/Stone-Quotation/releases/download/meowgnificent-v0.73.0/Meowgnificent-v0.73.0-SHA256SUMS.txt"
+    }
+  ]
+}
