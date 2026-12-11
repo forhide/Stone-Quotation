@@ -32,5 +32,11 @@
       "sha256": "840a82996d52999c71e7bf6d89a9308ac988511a4b666d784e2ccea154a7379a",
       "url": "https://github.com/forhide/Stone-Quotation/releases/download/meowgnificent-v0.73.0/Meowgnificent-v0.73.0-SHA256SUMS.txt"
     }
-  ]
+  ],
+  "publication_state": "blocked_upload_authentication",
+  "assets_uploaded": 0,
+  "downloadable": false,
+  "draft_release_id": 477769504,
+  "failure": "uploads.github.com returned HTTP401 Bad credentials; metadata API and Git push succeeded. No runtime assets are published.",
+  "web_play": "https://forhide.github.io/meow-mobile/?v=0.73.0"
 }
